@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio en casa: Familias que educan en igualdad</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Paleta de colores y variables */
+        :root {
+            --arena: #F4EFEA;
+            --terracota: #D96C5B;
+            --violeta: #6A4C93;
+            --salvia: #8FA382;
+            --texto: #333333;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--arena);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* Encabezado */
+        header {
+            background-color: var(--terracota);
+            color: var(--blanco);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            background-color: var(--blanco);
+            color: var(--terracota);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Navegación (Pestañas) */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: var(--blanco);
+            flex-wrap: wrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--texto);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        nav button:hover {
+            color: var(--violeta);
+        }
+
+        nav button.active {
+            color: var(--violeta);
+            border-bottom: 4px solid var(--violeta);
+        }
+
+        /* Contenido Principal */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--blanco);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2, h3 {
+            color: var(--violeta);
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        p, ul {
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            padding-left: 2rem;
+        }
+
+        /* Botones de acción */
+        .btn-audio {
+            background-color: var(--salvia);
+            color: var(--blanco);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn-audio:hover {
+            background-color: #798b6c;
+        }
+
+        .btn-bitacora {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--salvia);
+            color: var(--blanco);
+            padding: 1rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 2rem;
+            transition: background 0.3s;
+        }
+
+        .btn-bitacora:hover {
+            background-color: #798b6c;
+        }
+
+        /* Tarjetas de Módulos */
+        .modulos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .modulo-card {
+            background-color: var(--arena);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .modulo-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--terracota);
+        }
+
+        /* Elementos del Módulo 1 */
+        .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            background-color: var(--violeta);
+            color: var(--blanco);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .infografia-placeholder {
+            background-color: var(--arena);
+            border: 2px dashed var(--terracota);
+            padding: 2rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            color: var(--texto);
+        }
+
+        .frase-destacada {
+            background-color: rgba(106, 76, 147, 0.1);
+            border-left: 5px solid var(--violeta);
+            padding: 1rem;
+            font-style: italic;
+            font-weight: 600;
+            margin: 1.5rem 0;
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            color: var(--texto);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-placeholder">LOGO</div>
+        <h1>Laboratorio en casa: Familias que educan en igualdad</h1>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="openTab(event, 'intro')">Introducción</button>
+        <button class="tab-btn" onclick="openTab(event, 'presentacion')">Presentación</button>
+        <button class="tab-btn" onclick="openTab(event, 'como-funciona')">¿Cómo funciona?</button>
+        <button class="tab-btn" onclick="openTab(event, 'modulos')">Módulos temáticos</button>
+    </nav>
+
+    <main>
+        <div id="intro" class="tab-content active">
+            <button class="btn-audio">🔊 Escuchar lectura</button>
+            <p>Las familias son uno de los espacios más importantes donde las personas aprenden a convivir, comunicarse y compartir responsabilidades. En la vida cotidiana del hogar también se transmiten muchas ideas sobre cómo deben comportarse los hombres y las mujeres, qué tareas realiza cada persona y cómo se expresan las emociones.</p>
+            <p>Muchas veces estas ideas no se enseñan de manera explícita. Se aprenden observando lo que ocurre en la familia, escuchando comentarios cotidianos o repitiendo prácticas que se han realizado durante generaciones. A este conjunto de aprendizajes que se transmiten de forma indirecta se le conoce como currículo oculto.</p>
+            <p>El currículo oculto está presente en diferentes espacios sociales, pero en la familia puede observarse en aspectos como:</p>
+            <ul>
+                <li>quién realiza las tareas del hogar</li>
+                <li>quién organiza las actividades familiares</li>
+                <li>quién cuida a los hijos</li>
+                <li>quién toma decisiones</li>
+                <li>cómo se expresan o se regulan las emociones</li>
+            </ul>
+            <p>Estas prácticas no siempre se cuestionan porque parecen “naturales” o “normales”. Sin embargo, muchas de ellas están relacionadas con expectativas sociales sobre lo que se considera propio de hombres o de mujeres, lo que en los estudios de género se denomina roles de género.</p>
+        </div>
+
+        <div id="presentacion" class="tab-content">
+            <button class="btn-audio">🔊 Escuchar lectura</button>
+            <h2>Bienvenidas y bienvenidos al Laboratorio en Casa.</h2>
+            <p>Este espacio ha sido diseñado como una experiencia de reflexión y transformación de prácticas cotidianas asociadas al currículo oculto de género, mediante actividades participativas que permitan identificar estereotipos, redistribuir responsabilidades y fortalecer relaciones más equitativas.</p>
+            <p>El objetivo no es señalar culpables, sino generar un espacio seguro de observación consciente y diálogo estructurado.</p>
+        </div>
+
+        <div id="como-funciona" class="tab-content">
+            <button class="btn-audio">🔊 Escuchar lectura</button>
+            <ul>
+                <li><strong>Duración:</strong> de al menos 8 días</li>
+                <li><strong>Modalidad:</strong> Asincrónica</li>
+                <li><strong>Participación:</strong> Familiar</li>
+                <li><strong>Bitácoras:</strong> Al finalizar cada módulo, se encuentra la bitácora que deberá ser llenada</li>
+            </ul>
+        </div>
+
+        <div id="modulos" class="tab-content">
+            <h2>Módulos Temáticos</h2>
+            <div class="modulos-grid">
+                <div class="modulo-card" onclick="openTab(event, 'modulo1')">
+                    <strong>Módulo 1</strong><br>¿De dónde vienen nuestras ideas sobre hombres y mujeres?
+                </div>
+                <div class="modulo-card">
+                    <strong>Módulo 2</strong><br>Las reglas invisibles en nuestra familia
+                </div>
+                <div class="modulo-card">
+                    <strong>Módulo 3</strong><br>Carga mental y planificación invisible
+                </div>
+                <div class="modulo-card">
+                    <strong>Módulo 4</strong><br>Regulación emocional y trabajo afectivo
+                </div>
+                <div class="modulo-card">
+                    <strong>Módulo 5</strong><br>Resistencias y negociación de corresponsabilidad
+                </div>
+                <div class="modulo-card">
+                    <strong>Módulo 6</strong><br>Reflexión integradora y acuerdos iniciales
+                </div>
+            </div>
+        </div>
+
+        <div id="modulo1" class="tab-content">
+            <div class="avatar-placeholder">AVATAR</div>
+            <h2>Módulo 1. ¿De dónde vienen nuestras ideas sobre hombres y mujeres?</h2>
+            
+            <h3>Objetivo</h3>
+            <button class="btn-audio">🔊 Escuchar lectura</button>
+            <p>Reflexionar sobre cómo muchas creencias sobre lo que deben hacer hombres y mujeres provienen de aprendizajes sociales y culturales.</p>
+
+            <h3>Introducción</h3>
+            <button class="btn-audio">🔊 Escuchar lectura</button>
+            <p>Desde que nacen, las personas comienzan a aprender muchas cosas sobre cómo comportarse, qué actividades realizar y cómo relacionarse con los demás. Una parte importante de estos aprendizajes tiene que ver con las ideas que existen en la sociedad sobre lo que significa ser hombre o ser mujer.</p>
+
+            <h3>Tema 1: ¿De dónde vienen nuestras ideas sobre hombres y mujeres?</h3>
+            <button class="btn-audio">🔊 Escuchar lectura</button>
+            <div class="infografia-placeholder">
+                🖼️ [Espacio para Infografía: Sexo y género no significan lo mismo]
+            </div>
+            <p>Cuando nace un bebé, generalmente se le identifica como niño o niña según su cuerpo. A esto se le llama sexo biológico. Sin embargo, en la vida cotidiana también existen muchas ideas sobre cómo deben comportarse los hombres y las mujeres, qué les debe gustar o qué responsabilidades deben tener. A estas ideas se les llama género.</p>
+            <div class="frase-destacada">Muchas cosas que pensamos que son “naturales” sobre hombres y mujeres en realidad son aprendizajes culturales.</div>
+
+            <h3>Tema 2: Los estereotipos de género</h3>
+            <button class="btn-audio">🔊 Escuchar lectura</button>
+            <div class="infografia-placeholder">
+                🖼️ [Espacio para Infografía: Los estereotipos de género]
+            </div>
+            <p>Los estereotipos de género son ideas simplificadas sobre cómo “deberían ser” hombres y mujeres.</p>
+            <div class="frase-destacada">Cada persona tiene habilidades, emociones y gustos diferentes, sin importar si es hombre o mujer.</div>
+
+            <h3>Tema 3: ¿Cómo aprendemos estas ideas en la familia?</h3>
+            <button class="btn-audio">🔊 Escuchar lectura</button>
+            <div class="infografia-placeholder">
+                🖼️ [Espacio para Infografía: Socialización de género]
+            </div>
+            <p>La familia es uno de los primeros lugares donde las personas aprenden qué se espera de hombres y mujeres. Este proceso se llama socialización de género.</p>
+            <div class="frase-destacada">Las prácticas cotidianas de la familia enseñan ideas sobre género, incluso cuando no se pretende hacerlo.</div>
+
+            <h3>Reflexión</h3>
+            <p>De manera personal y en familia conversa sobre estas preguntas y registra en la bitácora:</p>
+            <ul>
+                <li>¿Qué ideas sobre hombres y mujeres aprendimos cuando éramos niños?</li>
+                <li>¿Quién nos enseñó esas ideas?</li>
+                <li>¿Cuáles de esas ideas seguimos repitiendo en nuestra familia?</li>
+                <li>¿Hay cosas que podrían ser diferentes?</li>
+            </ul>
+
+            <a href="#" class="btn-bitacora">📝 BITÁCORA - Ir al cuestionario de Google Forms</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Estrategias de educación con perspectiva de género: Diseño e implementación de un manual interactivo para familias del Estado de México, 2026.</p>
+    </footer>
+
+    <script>
+        function openTab(evt, tabName) {
+            // Ocultar todos los contenidos de las pestañas
+            var tabcontent = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+
+            // Quitar la clase "active" de todos los botones
+            var tablinks = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            // Mostrar el contenido de la pestaña actual y añadir "active" al botón
+            document.getElementById(tabName).classList.add("active");
+            if(evt) {
+                evt.currentTarget.classList.add("active");
+            }
+        }
+    </script>
+</body>
+</html>
